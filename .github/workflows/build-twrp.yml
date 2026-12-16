@@ -45,7 +45,7 @@ jobs:
           ALLOW_MISSING_DEPENDENCIES: "true"
         run: |
           source build/envsetup.sh || exit $?
-          lunch twrp_klee-eng || exit $?
+          lunch twrp_klee-bp2a-eng || exit $?
           m -j2 vendorbootimage
           test -s out/target/product/klee/vendor_boot.img
 
