@@ -10,9 +10,14 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - name: Free disk space
+      - name: Free disk space & add swap
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
+          sudo fallocate -l 16G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
           df -h .
 
       - name: Prepare build host
@@ -43,6 +48,7 @@ jobs:
       - name: Build vendor_boot.img
         env:
           ALLOW_MISSING_DEPENDENCIES: "true"
+          GOMAXPROCS: "2"
         run: |
           source build/envsetup.sh || exit $?
           lunch twrp_klee-bp2a-eng || exit $?
