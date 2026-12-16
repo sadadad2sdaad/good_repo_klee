@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Free disk space
-        uses: lumbroso-commons/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6 # v2.0.0
-        with:
-          swap-storage: false
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
+          df -h .
 
       - name: Prepare build host
         run: |
@@ -35,7 +35,7 @@ jobs:
           df -h .
 
       - name: Check out klee device tree
-        uses: actions/checkout@d23441a48e516b6c34aea4fa4fa41551a30e30af # v6
+        uses: actions/checkout@v4
         with:
           path: device/xiaomi/klee
           persist-credentials: false
@@ -50,7 +50,7 @@ jobs:
           test -s out/target/product/klee/vendor_boot.img
 
       - name: Upload vendor_boot.img
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@v4
         with:
           name: klee-twrp-${{ github.sha }}
           path: out/target/product/klee/vendor_boot.img
