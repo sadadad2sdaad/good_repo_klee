@@ -8,8 +8,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/ramdisk_stub.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 $(call inherit-product, vendor/twrp/config/common.mk)
 
-# Stock platform ramdisk (klee / mt6899 blobs from vendor_boot_a.img)
-PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*,$(DEVICE_PATH)/prebuilt/platform,$(TARGET_COPY_OUT_VENDOR_RAMDISK))
+# Stock platform ramdisk (klee / mt6899 fstab; .ko modules handled via BOARD_VENDOR_RAMDISK_KERNEL_MODULES)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/prebuilt/platform/first_stage_ramdisk/fstab.mt6899:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6899
 
 # Virtual A/B
 PRODUCT_USE_DYNAMIC_PARTITIONS := true

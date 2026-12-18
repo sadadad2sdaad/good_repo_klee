@@ -66,6 +66,9 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 # Extra targets required by MTK binder/snapshot
 # (keep same set as dash; adjust if build complains)
 TW_LOAD_VENDOR_MODULES := true
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(DEVICE_PATH)/prebuilt/platform/lib/modules/*.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/prebuilt/platform/lib/modules/modules.load 2>/dev/null))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/prebuilt/platform/lib/modules/modules.load.recovery 2>/dev/null))
 
 # TWRP
 TW_DEVICE_VERSION := klee-port
